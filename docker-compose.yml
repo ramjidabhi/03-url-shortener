@@ -11,7 +11,7 @@ services:
 
   web:
     build: .
-    image: 03_url_shortener_web:latest
+    image: ghcr.io/ramjidabhi/03-url-shortener:latest
     container_name: 03_url_shortener_app
     restart: unless-stopped
     ports:

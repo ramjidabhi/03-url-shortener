@@ -125,18 +125,20 @@ jobs:
             ${{ steps.meta.outputs.image }}:${{ github.sha }}
 
   deploy:
-    name: Deploy to Server (SSH)
+    name: Auto-Deploy to Local Laptop
     needs: publish
-    if: vars.ENABLE_DEPLOY == 'true'
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: self-hosted
     steps:
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SERVER_SSH_KEY }}
-          script: |
-            cd ${{ secrets.SERVER_APP_DIR }}
-            docker compose pull
-            docker compose up -d --remove-orphans
+      - name: Log in to GHCR
+        shell: pwsh
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Pull Latest Image & Restart Stack
+        shell: pwsh
+        run: |
+          Set-Location "D:\DEVOPS\20PROJECTS\03-url-shortener"
+          docker compose pull web
+          docker compose up -d --remove-orphans
+          Start-Sleep -Seconds 3
+          Invoke-WebRequest -Uri "http://127.0.0.1:5002/healthz" -UseBasicParsing | Select-Object StatusCode, Content
