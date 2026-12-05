@@ -130,9 +130,16 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: self-hosted
     steps:
-      - name: Log in to GHCR
+      - name: Clear stale GHCR credentials
         shell: powershell
-        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+        run: docker logout ghcr.io; exit 0
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Pull Latest Image & Restart Stack
         shell: powershell
@@ -140,5 +147,5 @@ jobs:
           Set-Location "D:\DEVOPS\20PROJECTS\03-url-shortener"
           docker compose pull web
           docker compose up -d --remove-orphans
-          Start-Sleep -Seconds 3
+          Start-Sleep -Seconds 5
           Invoke-WebRequest -Uri "http://127.0.0.1:5002/healthz" -UseBasicParsing | Select-Object StatusCode, Content
