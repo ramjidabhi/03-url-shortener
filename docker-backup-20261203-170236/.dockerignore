@@ -1,0 +1,12 @@
+.git/
+.github/
+prom-grafana/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+docker-backup-*/
+universal_docker.py
+*.log

@@ -1,0 +1,27 @@
+services:
+  db_redis:
+    image: redis:7-alpine
+    container_name: 03_url_shortener_db_redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  web:
+    build: .
+    image: 03_url_shortener_web:latest
+    container_name: 03_url_shortener_app
+    restart: unless-stopped
+    ports:
+      - "5002:5002"
+    environment:
+      - PORT=5002
+      - REDIS_ADDR=db_redis:6379
+      - REDIS_HOST=db_redis
+      - REDIS_PORT=6379
+      - REDIS_URL=redis://db_redis:6379
+    depends_on:
+      db_redis:
+        condition: service_healthy

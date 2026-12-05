@@ -1,0 +1,212 @@
+{
+  "generator": "Universal Monitoring Builder",
+  "generator_version": "4.1.0",
+  "generated_at_utc": "2026-12-05T11:08:49.327017+00:00",
+  "project": {
+    "project_name": "03-url-shortener",
+    "project_id": "03-url-shortener",
+    "project_path": "D:\\devops\\20projects\\03-url-shortener",
+    "languages": [
+      "go",
+      "python"
+    ],
+    "frameworks": [
+      "Flask",
+      "Gin"
+    ],
+    "databases": [
+      "redis"
+    ],
+    "deployment": {
+      "dockerfile": true,
+      "docker_compose": true,
+      "compose_files": [
+        "docker-backup-20261203-165512/docker-compose.yml",
+        "docker-backup-20261203-170236/docker-compose.yml",
+        "docker-backup-20261203-171339/docker-compose.yml",
+        "docker-compose.yml"
+      ],
+      "docker_services": [
+        "db_redis",
+        "web"
+      ],
+      "kubernetes_manifests": false,
+      "helm_chart": false
+    },
+    "instrumentation": "dependency-detected",
+    "port_hints": [
+      "5002",
+      "8003",
+      "8080"
+    ],
+    "port_sources": [
+      {
+        "port": "5002",
+        "source": "Dockerfile",
+        "signal": "dockerfile_expose"
+      },
+      {
+        "port": "5002",
+        "source": "docker-compose.yml",
+        "signal": "config_port"
+      },
+      {
+        "port": "5002",
+        "source": "docker-compose.yml",
+        "signal": "compose_port_mapping"
+      },
+      {
+        "port": "5002",
+        "source": "docker-backup-20261203-165512/Dockerfile",
+        "signal": "config_port"
+      },
+      {
+        "port": "5002",
+        "source": "docker-backup-20261203-165512/Dockerfile",
+        "signal": "dockerfile_expose"
+      },
+      {
+        "port": "5002",
+        "source": "docker-backup-20261203-165512/docker-compose.yml",
+        "signal": "config_port"
+      },
+      {
+        "port": "5002",
+        "source": "docker-backup-20261203-170236/Dockerfile",
+        "signal": "config_port"
+      },
+      {
+        "port": "5002",
+        "source": "docker-backup-20261203-170236/Dockerfile",
+        "signal": "dockerfile_expose"
+      },
+      {
+        "port": "5002",
+        "source": "docker-backup-20261203-170236/docker-compose.yml",
+        "signal": "config_port"
+      },
+      {
+        "port": "5002",
+        "source": "docker-backup-20261203-171339/Dockerfile",
+        "signal": "config_port"
+      },
+      {
+        "port": "5002",
+        "source": "docker-backup-20261203-171339/Dockerfile",
+        "signal": "dockerfile_expose"
+      },
+      {
+        "port": "5002",
+        "source": "docker-backup-20261203-171339/docker-compose.yml",
+        "signal": "config_port"
+      },
+      {
+        "port": "8003",
+        "source": "main.go",
+        "signal": "source_listen"
+      },
+      {
+        "port": "8080",
+        "source": "universal_docker.py",
+        "signal": "source_listen"
+      },
+      {
+        "port": "8003",
+        "source": "docker-backup-20261203-165512/main.go",
+        "signal": "source_listen"
+      },
+      {
+        "port": "8003",
+        "source": "docker-backup-20261203-170236/main.go",
+        "signal": "source_listen"
+      },
+      {
+        "port": "8003",
+        "source": "docker-backup-20261203-171339/main.go",
+        "signal": "source_listen"
+      }
+    ],
+    "port_confidence": "MEDIUM",
+    "confidence": "HIGH",
+    "confidence_score": 90,
+    "override_file_used": false,
+    "override": {},
+    "evidence": [
+      "Dockerfile",
+      "docker-backup-20261203-165512/Dockerfile",
+      "docker-backup-20261203-165512/docker-compose.yml",
+      "docker-backup-20261203-170236/Dockerfile",
+      "docker-backup-20261203-170236/docker-compose.yml",
+      "docker-backup-20261203-170236/go.mod",
+      "docker-backup-20261203-171339/Dockerfile",
+      "docker-backup-20261203-171339/docker-compose.yml",
+      "docker-backup-20261203-171339/go.mod",
+      "docker-compose.yml",
+      "go.mod"
+    ],
+    "evidence_details": [
+      {
+        "category": "language",
+        "value": "go",
+        "source": "go.mod",
+        "signal": "go.mod"
+      },
+      {
+        "category": "language",
+        "value": "go",
+        "source": "docker-backup-20261203-170236/go.mod",
+        "signal": "go.mod"
+      },
+      {
+        "category": "language",
+        "value": "go",
+        "source": "docker-backup-20261203-171339/go.mod",
+        "signal": "go.mod"
+      },
+      {
+        "category": "framework",
+        "value": "Flask",
+        "source": "manifest",
+        "signal": "flask"
+      },
+      {
+        "category": "framework",
+        "value": "Gin",
+        "source": "manifest",
+        "signal": "github.com/gin-gonic/gin"
+      },
+      {
+        "category": "framework",
+        "value": "Gin",
+        "source": "main.go",
+        "signal": "import_or_pattern"
+      },
+      {
+        "category": "database",
+        "value": "redis",
+        "source": "manifest",
+        "signal": "dependency_or_compose"
+      }
+    ],
+    "scan_limits": {
+      "max_files": 10000,
+      "max_file_size_bytes": 524288,
+      "secrets_files_skipped": true
+    }
+  },
+  "monitoring": {
+    "environment": "development",
+    "metrics_target": "host.docker.internal:5002",
+    "metrics_path": "/metrics",
+    "detected_contract": "umb",
+    "monitoring_status": "READY",
+    "prometheus_file_sd_job": "file-sd-native",
+    "grafana_provisioned_dashboard": "D:\\devops\\20projects\\03-url-shortener\\prom-grafana\\grafana\\provisioning\\dashboards\\03-url-shortener-umb.dashboard.json",
+    "dashboard_uid": "umb-03-url-shortener"
+  },
+  "safety": {
+    "application_source_modified": false,
+    "env_files_read": false,
+    "secrets_written": false
+  }
+}

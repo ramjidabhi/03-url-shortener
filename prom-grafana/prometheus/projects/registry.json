@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "projects": {
+    "02-money-tracker": {
+      "project_id": "02-money-tracker",
+      "project_name": "02-money-tracker",
+      "project_path": "D:\\devops\\20projects\\02-money-tracker",
+      "runtime": [
+        "javascript",
+        "python"
+      ],
+      "frameworks": [
+        "Express"
+      ],
+      "databases": [
+        "mongodb"
+      ],
+      "deployment_type": "docker-compose",
+      "metrics_target": "host.docker.internal:8002",
+      "metrics_path": "/metrics",
+      "health_url": null,
+      "db_exporter_targets": {},
+      "monitoring_status": "READY",
+      "readiness_summary": {
+        "application_status": "Available",
+        "http_requests": "Available",
+        "p95_latency": "Available",
+        "process_resources": "Available"
+      },
+      "dashboard_uid": "umb-02-money-tracker",
+      "registration_owner": "project-builder",
+      "prometheus_registration_status": "registered",
+      "updated_at_utc": "2026-12-02T12:51:37.893268+00:00"
+    },
+    "03-url-shortener": {
+      "project_id": "03-url-shortener",
+      "project_name": "03-url-shortener",
+      "project_path": "D:\\devops\\20projects\\03-url-shortener",
+      "runtime": [
+        "go",
+        "python"
+      ],
+      "frameworks": [
+        "Flask",
+        "Gin"
+      ],
+      "databases": [
+        "redis"
+      ],
+      "deployment_type": "docker-compose",
+      "metrics_target": "host.docker.internal:5002",
+      "metrics_path": "/metrics",
+      "health_url": null,
+      "db_exporter_targets": {},
+      "monitoring_status": "READY",
+      "readiness_summary": {
+        "application_status": "Available",
+        "http_requests": "Available",
+        "p95_latency": "Available",
+        "process_resources": "Available"
+      },
+      "dashboard_uid": "umb-03-url-shortener",
+      "registration_owner": "project-builder",
+      "prometheus_registration_status": "registered",
+      "updated_at_utc": "2026-12-05T11:08:50.537288+00:00"
+    }
+  }
+}
