@@ -131,11 +131,11 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Log in to GHCR
-        shell: pwsh
+        shell: powershell
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
       - name: Pull Latest Image & Restart Stack
-        shell: pwsh
+        shell: powershell
         run: |
           Set-Location "D:\DEVOPS\20PROJECTS\03-url-shortener"
           docker compose pull web
